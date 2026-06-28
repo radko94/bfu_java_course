@@ -7,6 +7,13 @@
 - Local development on a newer JDK is fine, but the compiled release should target the selected LTS version explicitly with `--release`
 - Do not enable preview features unless a task explicitly requires them and the README explains how to run them
 
+## Source And Interpretation Policy
+
+- The original `.resources/homework/*.docx` files are the source of truth.
+- `docs/homework-tasks.yaml` is the machine-readable planning layer derived from those documents.
+- If a behavior is ambiguous, document the interpretation in the module README and local `AGENTS.md`.
+- Do not replace assignment fidelity with generic “best practice” when the homework wording is specific.
+
 ## Style and Architecture
 
 - Keep console runners thin.
@@ -60,6 +67,14 @@ Avoid adding patterns only because they are academically recognizable.
 - Add the Maven Wrapper when the first build file is committed.
 - Set the compiler release explicitly rather than relying on the local JDK default.
 - Once build tooling exists, centralize coverage and test plugin versions in the parent build.
+
+## Context Discipline For Codex
+
+- Prefer precise searches and narrow file reads.
+- Keep subagent prompts bounded and role-specific.
+- Use read-only agents for planning and QA.
+- Avoid parallel write-heavy work in the same file tree.
+- Summarize investigation output instead of pasting raw logs into the main thread.
 
 ## Coverage Policy
 

@@ -13,6 +13,8 @@ Use 6 agents total:
 
 This is the safest default because it preserves both coordination and quality gates while still allowing two homework documents to move forward in parallel.
 
+Codex-native custom agents for this workflow live under `.codex/agents/*.toml`.
+
 ## Why Not Three Implementation Pairs By Default
 
 The user asked for PM and QA coverage in addition to parallel implementation. Under a hard cap of 6 total agents, three full implementation pairs would leave no room for those control roles. The default plan therefore uses:
@@ -58,6 +60,7 @@ Rationale:
 - decide whether a pattern is justified or unnecessary
 - identify where online research is needed
 - block merges until README, tests, and samples are present
+- keep module-local `AGENTS.md` files as the active execution surface for module-specific rules
 
 ## QA Checklist
 
@@ -66,6 +69,7 @@ Rationale:
 - check console formatting for tasks with required output
 - verify file tasks using temporary directories and serialization round-trips
 - challenge unnecessary abstractions or overengineering
+- stay read-only by default
 
 ## Worker Checklist
 
@@ -74,3 +78,13 @@ Rationale:
 - add or update sample input and expected output
 - document any task ambiguity in the module README
 - research nontrivial structure choices before locking them in
+- stay within the assigned task ownership from `docs/homework-tasks.yaml` or the PM override
+
+## Sandbox Roles
+
+- `project-manager`: read-only
+- `qa-reviewer`: read-only
+- `document-worker-a`: workspace-write
+- `document-worker-b`: workspace-write
+
+Use the read-only roles for planning, research, QA, and reviews. Use the write-capable roles only for disjoint implementation scopes.

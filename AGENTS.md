@@ -1,96 +1,71 @@
-# BFU Java Course Agent Guide
+# BFU Java Course Instructions
 
-This repository is a planning and execution scaffold for university Java homework and a future course project. The canonical homework sources are the `.docx` files under `.resources/homework/`.
+## Source Priority
 
-## Primary Goals
+Use sources in this order:
 
-- Implement every homework task from `.resources/homework/`.
-- Keep each homework document isolated in its own module directory under `homework/`.
-- Require unit tests for every task.
-- Target 100% line and branch coverage per homework module, while also validating the original task requirements.
-- Reserve a clean `course-project/` area for the later semester project.
+1. `.resources/homework/*.docx`
+2. `docs/homework-tasks.yaml`
+3. the nearest `AGENTS.md` in the current subtree
+4. module and root `README.md`
+5. `docs/java-research.md` and `docs/implementation-standards.md`
 
-## Default 6-Agent Execution Model
+If sources disagree, the homework `.docx` files win.
 
-Use a hard cap of 6 active agents by default:
+## Required Reading
 
-1. `Project Manager`
-2. `QA`
-3. `Document Worker A`
-4. `Document Worker B`
-5. `Document Worker A`
-6. `Document Worker B`
-
-Interpretation:
-
-- One PM agent coordinates the backlog, naming, ownership, and dependencies.
-- One QA agent validates correctness, test quality, coverage, and README/sample completeness.
-- Two A/B implementation pairs work in parallel.
-- Each pair owns one homework document stream at a time.
-- If QA is idle after a checkpoint, the PM may temporarily repurpose that capacity for a third implementation pair, but the default mode stays at 6 total agents.
-
-## Required Reading Before Coding
-
-Every agent must read, in order:
+Before editing anything, read:
 
 1. `README.md`
 2. `docs/project-structure.md`
-3. `docs/homework-catalog.md`
-4. `docs/implementation-standards.md`
-5. `docs/java-research.md`
+3. `docs/agent-workflow.md`
+4. `docs/homework-tasks.yaml`
+5. the nearest `AGENTS.md` for the path you are touching
 
-Then role-specific prompts under `.codex/agents/`.
+## Repository Rules
 
-## Ownership Rules
+- Keep each homework document isolated under its own `homework/hwXX-*` directory.
+- Never use flat packages for repeated names such as `Student`, `User`, `Date`, `Ship`, or `Point`.
+- Shared helpers belong in `homework/shared/` only when reused across modules.
+- Keep CLI or console runner code thin; put logic in reusable classes.
+- Do not invent a build command if no build file exists yet. Update docs when a build file is added.
 
-- Never use flat packages for reused names like `Student`, `User`, `Date`, `Ship`, or `Point`.
-- Put each homework document in its own module directory under `homework/`.
-- Within a document, split ownership by task number bands so paired agents do not edit the same files.
-- Shared helpers belong in `homework/shared/`.
-- File I/O and serialization helpers must stay separate from console runners.
-- Do not force design patterns into trivial exercises. Use them where they clarify the model or remove duplication.
+## Java Rules
 
-## Coding Rules
-
-- If the instructor or CI environment is unknown, default the repository build target to Java 21 LTS for maximum compatibility.
-- If the course environment is confirmed to support it, promote the repository build target to Java 25 LTS, which is the current LTS release.
-- Local development may use a newer JDK, but compilation should target the chosen LTS release explicitly.
+- Default build target: Java 21 LTS until the course environment confirms Java 25 support.
+- Preferred upgrade target after confirmation: Java 25 LTS.
 - Do not use preview features by default.
-- Prefer `Path` and `Files` over legacy `File` APIs.
-- Prefer immutable value objects, `record`s, and `enum`s when the assignment allows them.
-- Keep console input/output thin; place the actual logic in reusable services or utility classes.
-- Use `LinkedHashMap` when task output order matters.
-- Use `BigDecimal` for monetary calculations unless the assignment explicitly requires `double`; if so, document the tradeoff in the module README.
+- Prefer `Path` and `Files` over legacy `File`.
+- Prefer immutable value objects, `record`s, and `enum`s when they fit the assignment wording.
+- Use `BigDecimal` for money-like calculations unless a task explicitly requires `double`.
 
 ## Testing Rules
 
-- Every task needs dedicated unit tests.
-- Use JUnit Jupiter 6.x with the JUnit BOM once the build file is created.
-- Favor parameterized tests for algorithmic exercises.
-- For file tasks, use temporary directories and round-trip tests.
-- Coverage gates are not enough on their own. QA must verify that the behavior matches the original Bulgarian task text.
-- Each homework module should eventually include:
-  - production code
-  - tests
-  - task README
-  - sample input or dummy data under test resources
+- Every task needs unit tests.
+- Target 100% line and branch coverage per homework module.
+- Coverage is not enough by itself; behavior must match the original Bulgarian task wording.
+- File and serialization tasks must use temporary directories and round-trip tests.
 
-## Delivery Workflow
+## Context Discipline
 
-1. PM picks the next 1-2 homework documents from `docs/homework-catalog.md`.
-2. PM assigns disjoint task ranges to paired workers.
-3. Each worker researches the most suitable data structures and patterns for assigned tasks, using official or primary sources when the choice is nontrivial.
-4. Workers implement code, tests, and module README updates.
-5. QA validates task-by-task correctness, sample data, and coverage.
-6. PM closes the document only after QA signs off.
+- Prefer `rg` and scoped file reads over broad dumps.
+- Keep command output focused; avoid pasting large logs into the main thread.
+- Summarize subagent output instead of duplicating raw output.
+- Cite file paths, task numbers, and source documents when making decisions.
 
-## Role Prompts
+## Subagent Rules
 
-- `.codex/agents/project-manager.md`
-- `.codex/agents/qa.md`
-- `.codex/agents/document-worker-a.md`
-- `.codex/agents/document-worker-b.md`
+- Use subagents to help you with the implementation. act as a team lead that observes the process of work and give credits for well done job or punishes for incomplete work or work full of bugs.
+- Default cap: 6 total agents via `.codex/config.toml`.
+- Use read-heavy agents for planning, research, and QA.
+- Use write-capable workers only on disjoint file sets.
+- Do not run parallel write agents in the same module unless ownership is explicitly split.
+- Split the work between subagents evenly
+- Don't make subagents block each other
 
-## Ground Truth
+## Done Criteria
 
-When documentation and homework wording disagree, the original `.resources/homework/*.docx` files win.
+- code matches the assigned homework task
+- tests exist for that task
+- README or sample data is updated when behavior becomes runnable
+- no package collision or undocumented interpretation remains

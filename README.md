@@ -7,8 +7,11 @@ At the moment this repository contains planning, documentation, and agent instru
 ## What Is Here
 
 - [AGENTS.md](/home/rapostolov/Desktop/programing/bfu_java_course/AGENTS.md:1): repository-wide agent rules and execution model
+- [.codex/config.toml](/home/rapostolov/Desktop/programing/bfu_java_course/.codex/config.toml:1): project-scoped Codex thread and instruction settings
+- [.codex/agents](/home/rapostolov/Desktop/programing/bfu_java_course/.codex/agents/project-manager.toml:1): Codex-native custom agent definitions
 - [docs/project-structure.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/project-structure.md:1): proposed file and package layout
 - [docs/agent-workflow.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/agent-workflow.md:1): PM, QA, and paired worker orchestration
+- [docs/homework-tasks.yaml](/home/rapostolov/Desktop/programing/bfu_java_course/docs/homework-tasks.yaml:1): machine-readable homework inventory and default worker splits
 - [docs/implementation-standards.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/implementation-standards.md:1): Java, testing, coverage, and design guidance
 - [docs/java-research.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/java-research.md:1): current Java/tooling research summary
 - `homework/`: planned homework module directories and README placeholders
@@ -23,6 +26,12 @@ Use up to 6 agents total:
 3. 2 implementation pairs (`A` + `B`, `A` + `B`)
 
 Each pair works on one homework document stream at a time. The PM assigns disjoint task ranges to avoid file conflicts. QA validates both unit tests and the original task requirements.
+
+Codex instruction loading is now layered:
+
+- root [AGENTS.md](/home/rapostolov/Desktop/programing/bfu_java_course/AGENTS.md:1)
+- subtree `AGENTS.md` files under [homework](/home/rapostolov/Desktop/programing/bfu_java_course/homework/AGENTS.md:1) and each module
+- project-scoped custom agents under [.codex/agents](/home/rapostolov/Desktop/programing/bfu_java_course/.codex/agents/project-manager.toml:1)
 
 ## Current Homework Inventory
 
@@ -39,6 +48,7 @@ The repository currently tracks these homework sources:
 - file I/O and serialization
 
 See [docs/homework-catalog.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/homework-catalog.md:1) for the full breakdown.
+For PM/QA automation and exact worker task splits, use [docs/homework-tasks.yaml](/home/rapostolov/Desktop/programing/bfu_java_course/docs/homework-tasks.yaml:1).
 
 ## Planned Run Model
 

@@ -4,6 +4,8 @@ This directory is reserved for the semester course project.
 
 It is intentionally separate from the homework modules so the project can evolve without inheriting homework-specific package or testing constraints.
 
+Execution guidance for this subtree lives in [AGENTS.md](/home/rapostolov/Desktop/programing/bfu_java_course/course-project/AGENTS.md:1).
+
 ## Planned Contents
 
 - project-specific README

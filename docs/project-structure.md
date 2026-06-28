@@ -4,36 +4,60 @@
 
 ```text
 .
+├── .codex/
+│   ├── agents/
+│   │   ├── document-worker-a.toml
+│   │   ├── document-worker-b.toml
+│   │   ├── project-manager.toml
+│   │   └── qa-reviewer.toml
+│   ├── config.toml
+│   └── templates/
+│       ├── module-readme-template.md
+│       └── task-readme-template.md
 ├── AGENTS.md
 ├── README.md
 ├── docs/
 │   ├── agent-workflow.md
 │   ├── homework-catalog.md
+│   ├── homework-tasks.yaml
 │   ├── implementation-standards.md
 │   ├── java-research.md
 │   └── project-structure.md
-├── .codex/
-│   ├── agents/
-│   │   ├── document-worker-a.md
-│   │   ├── document-worker-b.md
-│   │   ├── project-manager.md
-│   │   └── qa.md
-│   └── templates/
-│       ├── module-readme-template.md
-│       └── task-readme-template.md
 ├── homework/
+│   ├── AGENTS.md
 │   ├── README.md
 │   ├── shared/
+│   │   ├── AGENTS.md
+│   │   └── README.md
 │   ├── hw00-basics/
+│   │   ├── AGENTS.md
+│   │   └── README.md
 │   ├── hw01-arrays/
+│   │   ├── AGENTS.md
+│   │   └── README.md
 │   ├── hw02-methods/
+│   │   ├── AGENTS.md
+│   │   └── README.md
 │   ├── hw03-classes/
+│   │   ├── AGENTS.md
+│   │   └── README.md
 │   ├── hw04-constructors/
+│   │   ├── AGENTS.md
+│   │   └── README.md
 │   ├── hw05-arraylist/
+│   │   ├── AGENTS.md
+│   │   └── README.md
 │   ├── hw06-inheritance/
+│   │   ├── AGENTS.md
+│   │   └── README.md
 │   ├── hw07-multilevel-inheritance/
+│   │   ├── AGENTS.md
+│   │   └── README.md
 │   └── hw08-file-io/
+│       ├── AGENTS.md
+│       └── README.md
 └── course-project/
+    ├── AGENTS.md
     └── README.md
 ```
 
@@ -67,6 +91,16 @@ homework/hwXX-name/
   - `...io`
 
 Avoid cross-module type leakage unless the PM explicitly defines a shared contract.
+
+## Instruction Layering
+
+Codex reads instructions from root to the current directory. This repository intentionally uses:
+
+- a concise root `AGENTS.md`
+- one `AGENTS.md` under `homework/`
+- one `AGENTS.md` per homework module
+- one `AGENTS.md` under `course-project/`
+- project-scoped custom agents under `.codex/agents/*.toml`
 
 ## Shared Area
 
