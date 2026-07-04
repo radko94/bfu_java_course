@@ -1,6 +1,6 @@
 # BFU Java Course
 
-This repository is the execution scaffold for a BFU university Java course. It organizes the homework documents currently stored in `.resources/homework/`, defines a Codex/sub-agent workflow for parallel implementation, and reserves space for the later course project.
+This repository is the execution scaffold for a BFU university Java course. It organizes the homework documents currently stored in `.resources/homework/`, defines a Codex/sub-agent workflow for parallel implementation, and contains the virtual-library semester project defined in `.resources/course-project/`.
 
 The repository now contains the planning layer plus implemented homework modules for `hw00` through `hw08`. The source-of-truth task inventory is documented in [docs/homework-catalog.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/homework-catalog.md:1), derived from the homework `.docx` files.
 
@@ -20,12 +20,14 @@ The implementation approach for the homework modules is:
 - [docs/project-structure.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/project-structure.md:1): current file and package layout
 - [docs/agent-workflow.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/agent-workflow.md:1): PM, QA, and paired worker orchestration
 - [docs/homework-tasks.yaml](/home/rapostolov/Desktop/programing/bfu_java_course/docs/homework-tasks.yaml:1): machine-readable homework inventory and default worker splits
+- [docs/course-project-requirements.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/course-project-requirements.md:1): normalized virtual-library requirements and interpretation decisions
+- [docs/course-project-research.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/course-project-research.md:1): implementation research and source links
 - [docs/implementation-standards.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/implementation-standards.md:1): Java, testing, coverage, and design guidance
 - [docs/java-research.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/java-research.md:1): current Java/tooling research summary
 - [pom.xml](/home/rapostolov/Desktop/programing/bfu_java_course/pom.xml:1): parent Maven build
 - [mvnw](/home/rapostolov/Desktop/programing/bfu_java_course/mvnw:1) and [.mvn/wrapper/maven-wrapper.properties](/home/rapostolov/Desktop/programing/bfu_java_course/.mvn/wrapper/maven-wrapper.properties:1): committed Maven Wrapper
 - `homework/`: implemented homework module directories plus the shared homework area
-- `course-project/`: reserved area for the semester project
+- `course-project/`: Java 21 console application for the file-backed virtual library
 
 ## Proposed Workflow
 
@@ -76,6 +78,8 @@ Current commands:
 ./mvnw verify
 ./mvnw -q -pl homework/hw05-arraylist package
 java -jar homework/hw05-arraylist/target/hw05-arraylist.jar --help
+./mvnw -q -pl course-project package
+java -jar course-project/target/virtual-library.jar --help
 ```
 
 Homework modules are available under:

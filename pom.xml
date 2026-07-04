@@ -21,6 +21,7 @@
         <module>homework/hw06-inheritance</module>
         <module>homework/hw07-multilevel-inheritance</module>
         <module>homework/hw08-file-io</module>
+        <module>course-project</module>
     </modules>
 
     <properties>

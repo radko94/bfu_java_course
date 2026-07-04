@@ -2,7 +2,7 @@
 
 ## Source Priority
 
-Use sources in this order:
+For homework modules, use sources in this order:
 
 1. `.resources/homework/*.docx`
 2. `docs/homework-tasks.yaml`
@@ -10,7 +10,15 @@ Use sources in this order:
 4. module and root `README.md`
 5. `docs/java-research.md` and `docs/implementation-standards.md`
 
-If sources disagree, the homework `.docx` files win.
+For the course project, use sources in this order:
+
+1. `.resources/course-project/*.docx`
+2. `docs/course-project-requirements.md`
+3. `course-project/AGENTS.md`
+4. `course-project/README.md` and the root `README.md`
+5. `docs/course-project-research.md` and `docs/implementation-standards.md`
+
+If sources disagree, the applicable `.docx` file wins.
 
 ## Required Reading
 
@@ -21,6 +29,11 @@ Before editing anything, read:
 3. `docs/agent-workflow.md`
 4. `docs/homework-tasks.yaml`
 5. the nearest `AGENTS.md` for the path you are touching
+
+For work under `course-project/`, also read:
+
+6. `docs/course-project-requirements.md`
+7. `docs/course-project-research.md`
 
 ## Repository Rules
 

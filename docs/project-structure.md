@@ -58,7 +58,17 @@
 │       └── README.md
 └── course-project/
     ├── AGENTS.md
-    └── README.md
+    ├── README.md
+    ├── pom.xml
+    └── src/
+        ├── main/java/edu/bfu/javacourse/library/
+        │   ├── cli/
+        │   ├── model/
+        │   ├── persistence/
+        │   ├── security/
+        │   ├── service/
+        │   └── validation/
+        └── test/java/edu/bfu/javacourse/library/
 ```
 
 ## Per-Module Layout
@@ -113,12 +123,11 @@ Use `homework/shared/` for reusable material only when it is clearly cross-cutti
 
 Do not move exercise-specific logic into shared code just to look more architectural.
 
-## Course Project Reservation
+## Course Project
 
 `course-project/` is intentionally separate from the homework modules.
 
-The area already contains its own instructions and README. Once the project brief is available, add:
-
-- a project-specific source tree
-- any project-specific build or resource files
-- design notes and domain-specific documentation
+It implements the virtual-library brief from
+`.resources/course-project/javaprojectlibrary(1).docx` as a Java 21 console
+application. Its source, tests, runtime data, and package namespace remain
+independent from all homework modules.

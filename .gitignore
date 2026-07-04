@@ -4,6 +4,7 @@
 out/
 target/
 *.iml
+/course-project/data/
 /.metals/
 /.vscode/
 
