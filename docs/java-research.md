@@ -55,11 +55,26 @@ Repository rule:
 - Prefer `enum`s for constrained categorical values.
 - Prefer `java.time` over legacy date/time APIs when the task does not explicitly define a custom type.
 
+### CLI Error Message Guidance
+
+- GNU’s standards distinguish normal output from diagnostics: help and usage belong on standard output, while errors belong on standard error.
+- CLIG recommends that errors be actionable and explain how the user can recover instead of only saying that something failed.
+- Picocli’s exception-handling model fits the repository well because it supports centralized parameter-validation errors, usage help, and process exit codes without pushing parsing logic into the task implementations.
+- Oracle’s exception APIs reinforce keeping a useful detail message on thrown exceptions while still preserving the underlying cause for debugging.
+
+Repository rule:
+
+- document a runnable command for each task
+- expose `--help` once a task has a CLI entry point
+- keep success output, diagnostics, and exit codes testable as separate concerns
+- prefer domain-specific validation messages over raw `NumberFormatException` or stack-trace output
+
 ## Sources
 
 - Oracle Java SE Support Roadmap: https://www.oracle.com/java/technologies/java-se-support-roadmap.html
 - Oracle Java Downloads: https://www.oracle.com/java/technologies/downloads/
 - Oracle JDK 26.0.1 Release Notes: https://www.oracle.com/java/technologies/javase/26-0-1-relnotes.html
+- Oracle `Throwable` Javadoc: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html
 - JUnit 6.1.1 Overview: https://docs.junit.org/6.1.1/overview.html
 - JUnit 6.1.1 Build Support: https://docs.junit.org/6.1.1/running-tests/build-support.html
 - JUnit User Guide: https://docs.junit.org/current/user-guide/
@@ -72,3 +87,7 @@ Repository rule:
 - Maven Surefire Plugin: https://maven.apache.org/surefire/maven-surefire-plugin/
 - Maven Compiler Plugin: https://maven.apache.org/plugins/maven-compiler-plugin/
 - OpenJDK JDK 26 project page: https://jdk.java.net/26/
+- GNU Coding Standards, Program Behavior: https://www.gnu.org/prep/standards/html_node/Program-Behavior.html
+- GNU Coding Standards, Command-Line Interfaces: https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html
+- Command Line Interface Guidelines: https://clig.dev/
+- Picocli Quick Guide: https://picocli.info/quick-guide.html

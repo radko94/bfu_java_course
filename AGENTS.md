@@ -29,6 +29,7 @@ Before editing anything, read:
 - Shared helpers belong in `homework/shared/` only when reused across modules.
 - Keep CLI or console runner code thin; put logic in reusable classes.
 - Do not invent a build command if no build file exists yet. Update docs when a build file is added.
+- Once a build file exists, every runnable task must have a documented command, documented sample input, and documented expected output.
 
 ## Java Rules
 
@@ -39,12 +40,24 @@ Before editing anything, read:
 - Prefer immutable value objects, `record`s, and `enum`s when they fit the assignment wording.
 - Use `BigDecimal` for money-like calculations unless a task explicitly requires `double`.
 
+## CLI Rules
+
+- Treat the homework apps as Java console applications unless the source document explicitly requires something else.
+- Print normal results, `--help`, and usage examples to standard output.
+- Print user-facing error messages to standard error.
+- Return exit code `0` on success and non-zero exit codes on validation, usage, or runtime failures.
+- Error messages must say what failed, include the offending value when available, state the expected format or range, and explain the next corrective action.
+- Keep user-facing CLI errors concise and actionable; wrap low-level exceptions with domain-specific messages instead of leaking raw stack-trace text by default.
+- If a task reads interactive input, validation failures must identify the exact field or argument that failed.
+
 ## Testing Rules
 
 - Every task needs unit tests.
 - Target 100% line and branch coverage per homework module.
 - Coverage is not enough by itself; behavior must match the original Bulgarian task wording.
 - File and serialization tasks must use temporary directories and round-trip tests.
+- Test success paths, validation failures, boundary conditions, parsing failures, and output formatting with equal rigor.
+- For runnable console tasks, test standard output, standard error, and exit codes separately.
 
 ## Context Discipline
 
@@ -68,4 +81,5 @@ Before editing anything, read:
 - code matches the assigned homework task
 - tests exist for that task
 - README or sample data is updated when behavior becomes runnable
+- run instructions, sample inputs, and expected outputs are documented for every runnable task
 - no package collision or undocumented interpretation remains

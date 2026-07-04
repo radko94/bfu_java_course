@@ -35,6 +35,21 @@ Only use patterns where they make the code simpler or safer:
 
 Avoid adding patterns only because they are academically recognizable.
 
+## CLI And Error Message Guidance
+
+- Treat homework runners as console-first applications.
+- Print successful results and help text to standard output.
+- Print user-facing validation and runtime errors to standard error.
+- Use exit code `0` for success and non-zero exit codes for failures.
+- Structure CLI errors as:
+  - what failed
+  - the offending value or field when known
+  - the expected format, range, or rule
+  - the next corrective action when it is not obvious
+- Prefer messages such as `Invalid month value '13'. Expected an integer from 1 to 12.` over vague output such as `Error` or raw parser exceptions.
+- Keep stack traces out of normal user-facing flows; preserve causes in code so tests and debugging can still inspect them.
+- Support `--help` for every runnable entry point once build tooling exists.
+
 ## Data Structure Guidance
 
 - Use primitive arrays for the array homework unless a task explicitly asks for collections.
@@ -42,6 +57,34 @@ Avoid adding patterns only because they are academically recognizable.
 - Use `LinkedHashMap` for frequency counting when output order should follow input order.
 - Use `Set` only when uniqueness is part of the requirement.
 - Prefer `Deque` over legacy `Stack` if stack behavior is ever needed.
+
+## Reuse Guidance
+
+- Reuse data structures and algorithms only when the shared code is generic and clearly needed by at least two modules.
+- Keep homework-specific domain types such as `Student`, `Date`, `Point`, `Ship`, and `User` module-local unless a documented repository decision explicitly allows sharing.
+- Good candidates for `homework/shared/` include:
+  - CLI validation and parsing helpers
+  - output-formatting helpers
+  - small math helpers such as prime checks or Euclidean-distance helpers
+  - test fixtures for standard output, standard error, and exit-code assertions
+  - file and serialization test helpers
+- Bad candidates for `homework/shared/` include:
+  - one-off task algorithms
+  - module-specific inheritance hierarchies
+  - homework models shared only to avoid duplication
+- Prefer duplication over premature abstraction when the second use site is still speculative.
+
+## Module Strategy
+
+- Implement modules as thin console applications over reusable module-local logic.
+- Keep reusable helpers small, explicit, and easy to test in isolation.
+- Prefer action-based tests:
+  - assert the user-visible result when the action succeeds
+  - assert a reasonable error message, stream, and exit code when the action fails
+- Treat security as part of correctness:
+  - avoid unnecessary third-party dependencies
+  - prefer JDK APIs and local implementations
+  - keep file-system behavior scoped and validated
 
 ## API Guidance
 
@@ -60,6 +103,9 @@ Avoid adding patterns only because they are academically recognizable.
 - Test validation failures as explicitly as success cases.
 - Test copy constructors for deep or independent state behavior where relevant.
 - For file and serialization tasks, include round-trip tests and negative-path tests.
+- For console runners, capture and assert standard output, standard error, and process exit codes separately.
+- Prefer multiple positive and negative examples over a single “happy path” assertion.
+- Boundary-value and malformed-input cases should be first-class tests, not afterthoughts.
 
 ## Build Guidance
 
@@ -98,4 +144,5 @@ Every module README should include:
 - which tasks are implemented there
 - how to run them
 - sample input and expected output
+- error-message examples for invalid input when the task is runnable from the console
 - any justified interpretation decisions

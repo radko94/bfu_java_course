@@ -32,3 +32,6 @@ Use:
 - Every module must keep its README aligned with the implemented scope.
 - Add sample input or dummy data when a task becomes runnable.
 - Document every interpretation that is not explicit in the original homework text.
+- Document how to run every runnable task from the command line.
+- Include multiple sample inputs and expected outputs per task in the module README or task-level docs.
+- Console-task tests must cover success, invalid input, error messages, standard streams, and exit codes.

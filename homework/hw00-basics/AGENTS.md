@@ -15,3 +15,5 @@
 - Keep expression tasks simple and direct.
 - Separate pure calculation logic from console formatting where practical.
 - Output-shape tests are mandatory for tasks with fixed printed output.
+- Validate every numeric input with explicit user-facing error messages that name the failing value and the expected constraint.
+- Keep one runner entry point per task so the README can document exact run commands and sample I/O cleanly.

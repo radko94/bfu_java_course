@@ -57,6 +57,7 @@ Rationale:
 - define package names before coding starts
 - split the document into disjoint task ranges
 - identify reusable data models
+- decide which helpers stay module-local and which are justified for `homework/shared/`
 - decide whether a pattern is justified or unnecessary
 - identify where online research is needed
 - block merges until README, tests, and samples are present
@@ -78,6 +79,7 @@ Rationale:
 - add or update sample input and expected output
 - document any task ambiguity in the module README
 - research nontrivial structure choices before locking them in
+- keep shared-helper proposals generic, small, and justified by actual reuse
 - stay within the assigned task ownership from `docs/homework-tasks.yaml` or the PM override
 
 ## Sandbox Roles
