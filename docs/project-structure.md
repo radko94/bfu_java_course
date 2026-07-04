@@ -1,6 +1,6 @@
 # Project Structure
 
-## Planned Repository Layout
+## Repository Layout
 
 ```text
 .
@@ -63,7 +63,7 @@
 
 ## Per-Module Layout
 
-Each homework module should eventually follow:
+Each homework module follows:
 
 ```text
 homework/hwXX-name/
@@ -117,9 +117,8 @@ Do not move exercise-specific logic into shared code just to look more architect
 
 `course-project/` is intentionally separate from the homework modules.
 
-That area should later hold:
+The area already contains its own instructions and README. Once the project brief is available, add:
 
-- its own README
-- its own source tree
+- a project-specific source tree
 - any project-specific build or resource files
 - design notes and domain-specific documentation

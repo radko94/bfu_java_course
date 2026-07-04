@@ -4,3 +4,11 @@
 out/
 target/
 *.iml
+/.metals/
+/.vscode/
+
+# Ignore local Maven metadata, but keep the Maven Wrapper reproducible.
+/.mvn/*
+!/.mvn/wrapper/
+/.mvn/wrapper/*
+!/.mvn/wrapper/maven-wrapper.properties

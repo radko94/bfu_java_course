@@ -12,11 +12,9 @@ Implemented tasks `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, and `10` from the sour
 
 ## Build And Test
 
-The root parent POM does not yet list this module, so run it directly by file path:
-
 ```bash
-./mvnw -q -f homework/hw02-methods/pom.xml verify
-./mvnw -q -f homework/hw02-methods/pom.xml package
+./mvnw -q -pl homework/hw02-methods verify
+./mvnw -q -pl homework/hw02-methods package
 ```
 
 ## How To Run

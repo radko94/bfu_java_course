@@ -97,7 +97,7 @@ Avoid adding patterns only because they are academically recognizable.
 ## Testing Guidance
 
 - Use JUnit Jupiter 6.x as the default test style.
-- Centralize test versions through the JUnit BOM once a parent build is added.
+- Keep test versions centralized through the JUnit BOM in the parent build.
 - Prefer parameterized tests for algorithm-heavy tasks.
 - Use `assertAll` for multi-field object validation.
 - Test validation failures as explicitly as success cases.
@@ -110,9 +110,9 @@ Avoid adding patterns only because they are academically recognizable.
 ## Build Guidance
 
 - Prefer Maven for this repository unless the course already mandates Gradle.
-- Add the Maven Wrapper when the first build file is committed.
+- Keep the committed Maven Wrapper aligned with the repository's documented Maven version.
 - Set the compiler release explicitly rather than relying on the local JDK default.
-- Once build tooling exists, centralize coverage and test plugin versions in the parent build.
+- Keep coverage and test plugin versions centralized in the parent build.
 
 ## Context Discipline For Codex
 
@@ -124,7 +124,7 @@ Avoid adding patterns only because they are academically recognizable.
 
 ## Coverage Policy
 
-Every homework module should eventually enforce:
+Every homework module enforces:
 
 - 100% line coverage
 - 100% branch coverage

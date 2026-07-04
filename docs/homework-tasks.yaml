@@ -16,6 +16,7 @@ defaults:
 
 modules:
   - id: hw00-basics
+    status: implemented
     source_file: ".resources/homework/Задачи за упражнение(2).docx"
     package_root: "edu.bfu.javacourse.hw00basics"
     worker_a_tasks: [1, 3, 5, 7, 9, 11, 13, 15]
@@ -55,6 +56,7 @@ modules:
         summary: "Draw a hollow triangle with a user-defined row count."
 
   - id: hw01-arrays
+    status: implemented
     source_file: ".resources/homework/javaarrays(1).docx"
     package_root: "edu.bfu.javacourse.hw01arrays"
     worker_a_tasks: [1, 3, 5, 7, 9]
@@ -82,6 +84,7 @@ modules:
         summary: "Build a 5-element array from sums of neighboring pairs."
 
   - id: hw02-methods
+    status: implemented
     source_file: ".resources/homework/javamethods(1).docx"
     package_root: "edu.bfu.javacourse.hw02methods"
     worker_a_tasks: [1, 3, 5, 7]
@@ -107,6 +110,7 @@ modules:
         summary: "Recursively compute the nth element of the three-term series."
 
   - id: hw03-classes
+    status: implemented
     source_file: ".resources/homework/javaclasses(1).docx"
     package_root: "edu.bfu.javacourse.hw03classes"
     worker_a_tasks: [1, 3, 5, 7]
@@ -130,6 +134,7 @@ modules:
         summary: "Model laptops and compare them with RAM as the primary criterion."
 
   - id: hw04-constructors
+    status: implemented
     source_file: ".resources/homework/javaconstr(1).docx"
     package_root: "edu.bfu.javacourse.hw04constructors"
     worker_a_tasks: [1, 3, 5, 7, 9, 11]
@@ -159,6 +164,7 @@ modules:
         summary: "User class with constructor and print method."
 
   - id: hw05-arraylist
+    status: implemented
     source_file: ".resources/homework/ArraList(1).docx"
     package_root: "edu.bfu.javacourse.hw05arraylist"
     worker_a_tasks: [1, 3, 5]
@@ -178,6 +184,7 @@ modules:
         summary: "Store 10 books in a list and print all entered books."
 
   - id: hw06-inheritance
+    status: implemented
     source_file: ".resources/homework/javainheritance(1).docx"
     package_root: "edu.bfu.javacourse.hw06inheritance"
     worker_a_tasks: [1, 3]
@@ -193,6 +200,7 @@ modules:
         summary: "Base Worker class with 5 worker-role subclasses."
 
   - id: hw07-multilevel-inheritance
+    status: implemented
     source_file: ".resources/homework/javamultiinherianceexercise(1).docx"
     package_root: "edu.bfu.javacourse.hw07multilevelinheritance"
     worker_a_tasks: [1, 3]
@@ -206,6 +214,7 @@ modules:
         summary: "Vessel to Ship to CargoShip and PassengerShip hierarchy."
 
   - id: hw08-file-io
+    status: implemented
     source_file: ".resources/homework/javafile(1).docx"
     package_root: "edu.bfu.javacourse.hw08fileio"
     worker_a_tasks: [1, 3]

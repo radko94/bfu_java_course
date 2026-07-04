@@ -17,7 +17,7 @@ The implementation approach for the homework modules is:
 - [AGENTS.md](/home/rapostolov/Desktop/programing/bfu_java_course/AGENTS.md:1): repository-wide agent rules and execution model
 - [.codex/config.toml](/home/rapostolov/Desktop/programing/bfu_java_course/.codex/config.toml:1): project-scoped Codex thread and instruction settings
 - [.codex/agents](/home/rapostolov/Desktop/programing/bfu_java_course/.codex/agents/project-manager.toml:1): Codex-native custom agent definitions
-- [docs/project-structure.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/project-structure.md:1): proposed file and package layout
+- [docs/project-structure.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/project-structure.md:1): current file and package layout
 - [docs/agent-workflow.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/agent-workflow.md:1): PM, QA, and paired worker orchestration
 - [docs/homework-tasks.yaml](/home/rapostolov/Desktop/programing/bfu_java_course/docs/homework-tasks.yaml:1): machine-readable homework inventory and default worker splits
 - [docs/implementation-standards.md](/home/rapostolov/Desktop/programing/bfu_java_course/docs/implementation-standards.md:1): Java, testing, coverage, and design guidance

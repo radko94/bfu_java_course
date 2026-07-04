@@ -14,7 +14,7 @@ Date of research: 2026-06-28
 
 - Oracle lists Java SE 25 as an LTS release on the official support roadmap.
 - Oracle’s download page currently states that JDK 26 is the latest release line.
-- The local machine currently reports `openjdk version "26.0.1" 2026-04-21`, so local development can use JDK 26 while still compiling to Java 25.
+- The local machine currently reports `openjdk version "26.0.1" 2026-04-21`, so local development can use JDK 26 while the repository still compiles to Java 21.
 
 Repository rule:
 
@@ -25,17 +25,17 @@ Repository rule:
 ### Testing Guidance
 
 - JUnit 6.1.1 is the current generation recommended by the research pass, with Java 17+ as the floor.
-- Use the JUnit BOM to keep Jupiter artifacts aligned once the build file is created.
+- The parent build uses the JUnit BOM to keep Jupiter artifacts aligned.
 - JUnit’s current user guide is hosted under `docs.junit.org/current/user-guide/`, which remains the right reference point for current Jupiter features and parameterized testing support.
 - Use temporary directories and round-trip tests for file-system tasks.
 
 ### Build Guidance
 
 - Maven 3.9.16 is the current Apache recommended stable release from the research pass.
+- The committed Maven Wrapper pins Maven 3.9.16 for reproducible builds.
 - Maven remains the most predictable build choice for a multi-module coursework repository because it is simple, explicit, and widely supported in IDEs and university labs.
-- Add the Maven Wrapper when the build is introduced.
 - Use `maven-surefire-plugin` 3.5.5 or newer and pin the compiler `--release`.
-- Use a parent build later to centralize test, coverage, and static-analysis configuration.
+- Use the parent build to centralize test, coverage, and static-analysis configuration.
 
 ### Static Analysis Guidance
 

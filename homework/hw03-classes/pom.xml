@@ -12,7 +12,7 @@
 
     <artifactId>hw03-classes</artifactId>
     <name>hw03-classes</name>
-    <description>Class-modeling homework tasks implemented by Worker A.</description>
+    <description>Class-modeling homework tasks.</description>
 
     <dependencies>
         <dependency>

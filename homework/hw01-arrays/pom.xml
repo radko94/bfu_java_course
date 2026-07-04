@@ -12,7 +12,7 @@
 
     <artifactId>hw01-arrays</artifactId>
     <name>hw01-arrays</name>
-    <description>Primitive array homework tasks assigned to Worker A.</description>
+    <description>Primitive array homework tasks.</description>
 
     <dependencies>
         <dependency>

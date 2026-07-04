@@ -25,7 +25,7 @@ import java.util.concurrent.Callable;
         name = "hw02-methods",
         mixinStandardHelpOptions = true,
         version = "hw02-methods 0.1.0-SNAPSHOT",
-        description = "BFU Java course homework 02: method-focused tasks owned by Worker B.",
+        description = "BFU Java course homework 02: method-focused tasks.",
         subcommands = {
                 Hw02MethodsCli.Task01Command.class,
                 Hw02MethodsCli.Task02Command.class,

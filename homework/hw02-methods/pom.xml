@@ -12,7 +12,7 @@
 
     <artifactId>hw02-methods</artifactId>
     <name>hw02-methods</name>
-    <description>Method-focused BFU Java course homework tasks owned by Worker B.</description>
+    <description>Method-focused BFU Java course homework tasks.</description>
 
     <dependencies>
         <dependency>

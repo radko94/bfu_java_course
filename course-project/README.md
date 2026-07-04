@@ -6,9 +6,8 @@ It is intentionally separate from the homework modules so the project can evolve
 
 Execution guidance for this subtree lives in [AGENTS.md](/home/rapostolov/Desktop/programing/bfu_java_course/course-project/AGENTS.md:1).
 
-## Planned Contents
+## Planned Project Contents
 
-- project-specific README
 - source code under its own package tree
 - unit and integration tests
 - domain documentation
